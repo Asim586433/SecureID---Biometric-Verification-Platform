@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureID - Biometric Verification Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #1abc9c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --danger-color: #e74c3c;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --border-radius: 5px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        button, .btn {
+            cursor: pointer;
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1a252f;
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #16a085;
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .page {
+            display: none;
+            padding: 40px 0;
+            flex: 1;
+        }
+
+        .active-page {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Biometric Verification Section */
+        .biometric-section {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+
+        .verification-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+            margin: 10px;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            margin-bottom: 15px;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 40px 0;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .user-info {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+
+        .status-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .status-pending {
+            background-color: var(--warning-color);
+        }
+
+        .status-verified {
+            background-color: var(--success-color);
+        }
+
+        .status-failed {
+            background-color: var(--danger-color);
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        /* Verification Animation */
+        .verification-animation {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .face-scan {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent-color) 0%, transparent 0%);
+            animation: scan 3s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--accent-color);
+        }
+
+        @keyframes scan {
+            0% { background: conic-gradient(var(--accent-color) 0%, transparent 0%); }
+            25% { background: conic-gradient(var(--accent-color) 25%, transparent 25%); }
+            50% { background: conic-gradient(var(--accent-color) 50%, transparent 50%); }
+            75% { background: conic-gradient(var(--accent-color) 75%, transparent 75%); }
+            100% { background: conic-gradient(var(--accent-color) 100%, transparent 100%); }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .verification-steps {
+                flex-direction: column;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">Secure<span>ID</span></div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="register">Register</a></li>
+                    <li><a href="#" class="nav-link" data-page="login">Login</a></li>
+                    <li><a href="#" class="nav-link" data-page="dashboard" id="dashboard-link" style="display: none;">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="biometric" id="biometric-link" style="display: none;">Verification</a></li>
+                </ul>
+                <div class="mobile-menu">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active-page">
+        <div class="hero">
+            <div class="container">
+                <h1>Secure Identity Verification with Biometric Technology</h1>
+                <p>Protect your digital identity with our advanced biometric verification system powered by Trulioo. Fast, secure, and reliable identity verification for the modern world.</p>
+                <a href="#" class="btn btn-accent nav-link" data-page="register">Get Started</a>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose SecureID?</h2>
+                    <p>Our platform combines cutting-edge technology with user-friendly design to deliver the best identity verification experience.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Advanced Security</h3>
+                        <p>Your data is protected with industry-leading encryption and security protocols.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-fingerprint"></i></div>
+                        <h3>Biometric Verification</h3>
+                        <p>Utilize facial recognition and other biometric data for secure identity confirmation.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Fast Processing</h3>
+                        <p>Quick verification process that takes just minutes to complete.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Page -->
+    <section id="register" class="page">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="form-title">Create Your Account</h2>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                        <div class="error-message" id="name-error">Please enter a valid name (at least 2 characters)</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                        <div class="error-message" id="email-error">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" required>
+                        <div class="error-message" id="password-error">Password must be at least 8 characters with uppercase, lowercase, and numbers</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" class="form-control" required>
+                        <div class="error-message" id="confirm-password-error">Passwords do not match</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" class="nav-link" data-page="login">Login here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login" class="page">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="form-title">Login to Your Account</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" class="form-control" required>
+                        <div class="error-message" id="login-email-error">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" required>
+                        <div class="error-message" id="login-password-error">Please enter your password</div>
+                    </div>
+                    <div class="form-group">
+                        <a href="#" class="nav-link" data-page="forgot-password">Forgot your password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" class="nav-link" data-page="register">Register here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forgot Password Page -->
+    <section id="forgot-password" class="page">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="form-title">Reset Your Password</h2>
+                <form id="forgot-password-form">
+                    <div class="form-group">
+                        <label for="reset-email">Email Address</label>
+                        <input type="email" id="reset-email" class="form-control" required>
+                        <div class="error-message" id="reset-email-error">Please enter a valid email address</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Reset Link</button>
+                    <div class="form-footer">
+                        <p>Remember your password? <a href="#" class="nav-link" data-page="login">Login here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biometric Verification Page -->
+    <section id="biometric" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Biometric Verification</h2>
+                <p>Complete your identity verification using our secure biometric system powered by Trulioo.</p>
+            </div>
+            
+            <div class="verification-animation">
+                <div class="face-scan">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            
+            <div class="verification-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Prepare Your Device</h3>
+                    <p>Ensure you have a working camera and microphone. Allow browser permissions when prompted.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Follow Instructions</h3>
+                    <p>We'll guide you through the verification process. Position your face within the frame.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Complete Verification</h3>
+                    <p>Your identity will be verified in just a few moments using advanced facial recognition.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button id="start-verification" class="btn btn-accent">Start Verification</button>
+                <div id="verification-status" style="margin-top: 20px; display: none;">
+                    <p>Verification in progress...</p>
+                    <div style="width: 100%; height: 4px; background-color: #eee; margin: 10px 0;">
+                        <div id="progress-bar" style="width: 0%; height: 100%; background-color: var(--accent-color); transition: width 0.5s;"></div>
+                    </div>
+                </div>
+                <div id="verification-result" style="margin-top: 20px; display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>User Dashboard</h2>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+            
+            <div class="user-info">
+                <h3>Welcome, <span id="user-name">User</span>!</h3>
+                <p>Email: <span id="user-email">user@example.com</span></p>
+                <p>Account Created: <span id="account-created">January 1, 2023</span></p>
+                <p>Last Login: <span id="last-login">Just now</span></p>
+            </div>
+            
+            <div class="status-card">
+                <h3>Verification Status</h3>
+                <p><span class="status-indicator status-pending"></span> <span id="verification-status-text">Pending</span></p>
+                <p id="verification-message">Please complete the biometric verification to access all features.</p>
+                <button id="verify-now-btn" class="btn btn-accent" style="margin-top: 15px;">Verify Now</button>
+            </div>
+            
+            <div class="status-card">
+                <h3>Account Security</h3>
+                <p><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Two-factor authentication: <strong>Enabled</strong></p>
+                <p><i class="fas fa-shield-alt" style="color: var(--primary-color);"></i> Password last changed: <strong>Today</strong></p>
+                <button class="btn btn-secondary" style="margin-top: 15px;">Security Settings</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SecureID</h3>
+                    <p>Advanced biometric verification for secure digital identity management.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="register">Register</a></li>
+                        <li><a href="#" class="nav-link" data-page="login">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SecureID. All rights reserved. | Powered by Trulioo</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Application State
+        const appState = {
+            currentUser: null,
+            isLoggedIn: false,
+            users: JSON.parse(localStorage.getItem('secureid_users')) || [],
+            verificationStatus: 'pending' // pending, in-progress, verified, failed
+        };
+
+        // DOM Elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinksContainer = document.querySelector('.nav-links');
+        const dashboardLink = document.getElementById('dashboard-link');
+        const biometricLink = document.getElementById('biometric-link');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('secureid_currentUser');
+            if (savedUser) {
+                appState.currentUser = JSON.parse(savedUser);
+                appState.isLoggedIn = true;
+                updateNavigation();
+                showPage('dashboard');
+            } else {
+                showPage('home');
+            }
+
+            // Set up event listeners
+            setupEventListeners();
+        });
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                    
+                    // Close mobile menu if open
+                    if (navLinksContainer.classList.contains('active')) {
+                        navLinksContainer.classList.remove('active');
+                    }
+                });
+            });
+
+            // Mobile menu toggle
+            mobileMenu.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('active');
+            });
+
+            // Registration form
+            document.getElementById('registration-form').addEventListener('submit', handleRegistration);
+
+            // Login form
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+
+            // Forgot password form
+            document.getElementById('forgot-password-form').addEventListener('submit', handleForgotPassword);
+
+            // Biometric verification
+            document.getElementById('start-verification').addEventListener('click', startVerification);
+            document.getElementById('verify-now-btn').addEventListener('click', function() {
+                showPage('biometric');
+            });
+
+            // Logout
+            document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+            // Form validation
+            setupFormValidation();
+        }
+
+        // Show a specific page and hide others
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Update navigation highlights
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Update navigation based on login status
+        function updateNavigation() {
+            if (appState.isLoggedIn) {
+                dashboardLink.style.display = 'block';
+                biometricLink.style.display = 'block';
+                
+                // Update dashboard with user info
+                if (appState.currentUser) {
+                    document.getElementById('user-name').textContent = appState.currentUser.name;
+                    document.getElementById('user-email').textContent = appState.currentUser.email;
+                    document.getElementById('account-created').textContent = formatDate(appState.currentUser.createdAt);
+                    document.getElementById('last-login').textContent = 'Just now';
+                    
+                    // Update verification status
+                    updateVerificationStatus(appState.currentUser.verificationStatus || 'pending');
+                }
+            } else {
+                dashboardLink.style.display = 'none';
+                biometricLink.style.display = 'none';
+            }
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        // Update verification status display
+        function updateVerificationStatus(status) {
+            const statusText = document.getElementById('verification-status-text');
+            const statusIndicator = document.querySelector('.status-indicator');
+            const message = document.getElementById('verification-message');
+            
+            // Remove all status classes
+            statusIndicator.classList.remove('status-pending', 'status-verified', 'status-failed');
+            
+            switch(status) {
+                case 'verified':
+                    statusText.textContent = 'Verified';
+                    statusIndicator.classList.add('status-verified');
+                    message.textContent = 'Your identity has been successfully verified.';
+                    document.getElementById('verify-now-btn').style.display = 'none';
+                    break;
+                case 'failed':
+                    statusText.textContent = 'Failed';
+                    statusIndicator.classList.add('status-failed');
+                    message.textContent = 'Verification failed. Please try again.';
+                    document.getElementById('verify-now-btn').style.display = 'block';
+                    break;
+                case 'in-progress':
+                    statusText.textContent = 'In Progress';
+                    statusIndicator.classList.add('status-pending');
+                    message.textContent = 'Verification is currently in progress.';
+                    document.getElementById('verify-now-btn').style.display = 'none';
+                    break;
+                default: // pending
+                    statusText.textContent = 'Pending';
+                    statusIndicator.classList.add('status-pending');
+                    message.textContent = 'Please complete the biometric verification to access all features.';
+                    document.getElementById('verify-now-btn').style.display = 'block';
+                    break;
+            }
+            
+            // Update user's verification status
+            if (appState.currentUser) {
+                appState.currentUser.verificationStatus = status;
+                // Update in users array
+                const userIndex = appState.users.findIndex(u => u.email === appState.currentUser.email);
+                if (userIndex !== -1) {
+                    appState.users[userIndex].verificationStatus = status;
+                    localStorage.setItem('secureid_users', JSON.stringify(appState.users));
+                }
+            }
+        }
+
+        // Handle user registration
+        function handleRegistration(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Validate form
+            if (!validateRegistrationForm(name, email, password, confirmPassword)) {
+                return;
+            }
+            
+            // Check if user already exists
+            if (appState.users.find(user => user.email === email)) {
+                showError('email-error', 'An account with this email already exists');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                name,
+                email,
+                password, // In a real app, this would be hashed
+                createdAt: new Date().toISOString(),
+                verificationStatus: 'pending'
+            };
+            
+            // Add to users array
+            appState.users.push(newUser);
+            localStorage.setItem('secureid_users', JSON.stringify(appState.users));
+            
+            // Show success message and redirect to login
+            alert('Registration successful! You can now login with your credentials.');
+            showPage('login');
+        }
+
+        // Handle user login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Validate form
+            if (!validateLoginForm(email, password)) {
+                return;
+            }
+            
+            // Find user
+            const user = appState.users.find(user => user.email === email && user.password === password);
+            
+            if (user) {
+                // Login successful
+                appState.currentUser = user;
+                appState.isLoggedIn = true;
+                localStorage.setItem('secureid_currentUser', JSON.stringify(user));
+                
+                updateNavigation();
+                showPage('dashboard');
+            } else {
+                // Login failed
+                showError('login-password-error', 'Invalid email or password');
+            }
+        }
+
+        // Handle forgot password
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('reset-email').value;
+            
+            if (!validateEmail(email)) {
+                showError('reset-email-error', 'Please enter a valid email address');
+                return;
+            }
+            
+            // Check if user exists
+            if (appState.users.find(user => user.email === email)) {
+                // In a real app, we would send an email here
+                alert('Password reset link has been sent to your email address.');
+                showPage('login');
+            } else {
+                showError('reset-email-error', 'No account found with this email address');
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                appState.currentUser = null;
+                appState.isLoggedIn = false;
+                localStorage.removeItem('secureid_currentUser');
+                
+                updateNavigation();
+                showPage('home');
+            }
+        }
+
+        // Start biometric verification process
+        function startVerification() {
+            const statusDiv = document.getElementById('verification-status');
+            const resultDiv = document.getElementById('verification-result');
+            const progressBar = document.getElementById('progress-bar');
+            const startButton = document.getElementById('start-verification');
+            
+            // Update UI
+            startButton.disabled = true;
+            statusDiv.style.display = 'block';
+            resultDiv.style.display = 'none';
+            updateVerificationStatus('in-progress');
+            
+            // Simulate verification process
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    statusDiv.style.display = 'none';
+                    resultDiv.style.display = 'block';
+                    startButton.disabled = false;
+                    
+                    // Simulate success (80% chance) or failure (20% chance)
+                    if (Math.random() > 0.2) {
+                        resultDiv.innerHTML = `
+                            <div style="color: var(--success-color); font-weight: bold; font-size: 1.2rem;">
+                                <i class="fas fa-check-circle"></i> Verification Successful!
+                            </div>
+                            <p style="margin-top: 10px;">Your identity has been verified successfully.</p>
+                            <button class="btn btn-accent nav-link" data-page="dashboard" style="margin-top: 15px;">Go to Dashboard</button>
+                        `;
+                        updateVerificationStatus('verified');
+                    } else {
+                        resultDiv.innerHTML = `
+                            <div style="color: var(--danger-color); font-weight: bold; font-size: 1.2rem;">
+                                <i class="fas fa-times-circle"></i> Verification Failed
+                            </div>
+                            <p style="margin-top: 10px;">Please try again or contact support if the problem persists.</p>
+                            <button class="btn btn-accent" id="retry-verification" style="margin-top: 15px;">Try Again</button>
+                        `;
+                        updateVerificationStatus('failed');
+                        
+                        // Add event listener to retry button
+                        document.getElementById('retry-verification').addEventListener('click', startVerification);
+                    }
+                }
+            }, 500);
+        }
+
+        // Form validation functions
+        function setupFormValidation() {
+            // Real-time validation for registration form
+            document.getElementById('name').addEventListener('blur', function() {
+                validateName(this.value);
+            });
+            
+            document.getElementById('email').addEventListener('blur', function() {
+                validateEmail(this.value);
+            });
+            
+            document.getElementById('password').addEventListener('blur', function() {
+                validatePassword(this.value);
+            });
+            
+            document.getElementById('confirm-password').addEventListener('blur', function() {
+                validateConfirmPassword(document.getElementById('password').value, this.value);
+            });
+        }
+
+        function validateRegistrationForm(name, email, password, confirmPassword) {
+            let isValid = true;
+            
+            if (!validateName(name)) isValid = false;
+            if (!validateEmail(email)) isValid = false;
+            if (!validatePassword(password)) isValid = false;
+            if (!validateConfirmPassword(password, confirmPassword)) isValid = false;
+            
+            return isValid;
+        }
+
+        function validateLoginForm(email, password) {
+            let isValid = true;
+            
+            if (!validateEmail(email)) {
+                showError('login-email-error', 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                hideError('login-email-error');
+            }
+            
+            if (password.trim() === '') {
+                showError('login-password-error', 'Please enter your password');
+                isValid = false;
+            } else {
+                hideError('login-password-error');
+            }
+            
+            return isValid;
+        }
+
+        function validateName(name) {
+            if (name.trim().length < 2) {
+                showError('name-error', 'Please enter a valid name (at least 2 characters)');
+                return false;
+            } else {
+                hideError('name-error');
+                return true;
+            }
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showError('email-error', 'Please enter a valid email address');
+                return false;
+            } else {
+                hideError('email-error');
+                return true;
+            }
+        }
+
+        function validatePassword(password) {
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+            if (!passwordRegex.test(password)) {
+                showError('password-error', 'Password must be at least 8 characters with uppercase, lowercase, and numbers');
+                return false;
+            } else {
+                hideError('password-error');
+                return true;
+            }
+        }
+
+        function validateConfirmPassword(password, confirmPassword) {
+            if (password !== confirmPassword) {
+                showError('confirm-password-error', 'Passwords do not match');
+                return false;
+            } else {
+                hideError('confirm-password-error');
+                return true;
+            }
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function hideError(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+    </script>
+</body>
+</html>
